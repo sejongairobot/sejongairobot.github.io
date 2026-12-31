@@ -5,8 +5,8 @@
 // =====================================================================
 
 export const CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-ID.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_YOUR-KEY",
+  SUPABASE_URL: "https://nczfdduyyghdqlqpmegn.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_B35rZsLRq6Myvmh9e5BRgw_OHTb9naG",
 
   // 화면에 표시될 이름
   DEPT_NAME: "AI로봇학과",
