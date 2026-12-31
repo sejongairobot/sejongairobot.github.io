@@ -15,7 +15,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, serverKey(), {
 const year = Deno.env.get("TARGET_YEAR") ?? "2027";
 const school = Deno.env.get("TARGET_UNIVERSITY") ?? "세종대학교";
 const universities = [school === "세종대" ? "세종대학교" : school];
-const departments = (Deno.env.get("TARGET_DEPARTMENTS") ?? "콘텐츠소프트웨어학과").split(",").map(s => s.trim()).filter(Boolean);
+const departments = (Deno.env.get("TARGET_DEPARTMENTS") ?? "AI로봇학과").split(",").map(s => s.trim()).filter(Boolean);
 const types: Record<string,string> = { jpg:"image/jpeg", png:"image/png", webp:"image/webp", pdf:"application/pdf" };
 const cors = {
   "Access-Control-Allow-Origin":"*", "Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type",
@@ -32,7 +32,7 @@ const PROMPT = `첨부된 대학 합격증(합격통지서) 이미지를 읽고 
 각 항목은 {"value": 문서에 적힌 그대로의 글자 또는 null, "clear": 글자가 선명해서 확실히 읽었으면 true, 흐리거나 잘렸거나 추측이면 false} 형식입니다.
 - title: 문서 제목 (예: 합격통지서, 합격증, 합격확인서). 제목이 없으면 null.
 - name: "성명" 칸의 값만 (예: 홍길동).
-- department: "모집단위" 칸의 값만 (예: 콘텐츠소프트웨어학과, IT계열).
+- department: "모집단위" 칸의 값만 (예: AI로봇학과, IT계열).
 - issuer: 발급 학교명만, "총장"은 빼고 (예: 세종대학교).
 - year: "위 사람은 20XX학년도 ... 모집에 합격하였음을 알립니다" 같은 명시적인 합격 문장이 있을 때만 그 학년도 4자리 숫자 (예: "2027"). 합격 문장이 없거나 불합격·예비·추가합격 대기 문구면 null.
 추측하거나 고쳐 쓰지 말고, 문서에 없는 내용은 null 로 두세요. 합격증이 아닌 이미지면 모든 value 를 null 로 두세요.`;

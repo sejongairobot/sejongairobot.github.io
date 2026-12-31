@@ -23,8 +23,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .bar.off{opacity:0;visibility:hidden}
 .nogl .bar{position:absolute}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 2px 12px rgba(11,28,58,.08)}
-.logo{display:block;height:20px;width:auto}
-.brand span{padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
+.wm{font-weight:800;font-size:24px;line-height:1;letter-spacing:-.03em;color:var(--navy)}.wm i{font-style:normal;color:var(--sky)}
+.brand span+span{padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
 .bar .go{background:var(--fg,var(--navy));color:var(--gc,#fff);transition:background .25s,color .25s}
 
@@ -40,12 +40,12 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .light{color:#fff;--mc:var(--sky)}
 .light p{color:#dfe6f3}
 .dim p{color:var(--muted)}
-.hint{display:block;margin-top:18px;font-size:15px;color:var(--muted)}
+.hint{display:block;margin-top:20px;font-size:clamp(18px,1.5vw,21px);font-weight:800;color:var(--navy)}
 
-#apply{position:relative;z-index:2;padding:22vh max(5vw,16px) 0;color:var(--navy)}
+#apply{position:relative;z-index:2;padding:clamp(72px,12vh,128px) max(5vw,16px) 0;scroll-margin-top:0;color:var(--navy)}
 .join{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
 .side{position:sticky;top:110px}
-.side .logo{height:40px;margin-bottom:28px}
+.side .wm{display:block;font-size:clamp(52px,6vw,68px);margin-bottom:28px}
 .side h2{margin:0 0 16px;font-size:clamp(32px,4vw,50px);line-height:1.18}
 .side p{margin:0 0 24px;color:var(--muted)}
 .tabs{display:flex;gap:8px}
@@ -93,6 +93,26 @@ details ul{margin:6px 0;padding-left:18px}
 .card.wait .note{color:#c6d1e4}
 footer{margin:72px calc(-1 * max(5vw,16px)) 0;padding:28px max(5vw,16px);background:var(--navy);color:#fff;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 footer b{color:var(--sky);font-weight:700}
+.letter{position:relative;z-index:2;padding:22vh max(5vw,16px) 0;color:var(--navy)}
+.letter .wrap{max-width:1120px;margin:auto}
+.letter h2{margin:0 0 12px;font-size:clamp(30px,4vw,48px);line-height:1.2}
+.tree .intro{margin-bottom:12px;padding:clamp(20px,2.6vw,32px);border-radius:20px;background:#fff;box-shadow:0 8px 40px rgba(11,28,58,.08)}
+.tree .sub{margin:0;max-width:36em;color:var(--muted)}
+.trunk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:18px 24px;border-radius:16px;background:var(--navy);color:#fff}
+.trunk b{color:var(--sky);margin-right:4px}
+.trunk span{position:relative;font-weight:600}
+.trunk span+span::before{content:"→";position:absolute;left:-23px;color:var(--mist)}
+.board{margin:12px 0;padding:clamp(18px,2.6vw,32px);border-radius:20px;background:#fff;box-shadow:0 8px 40px rgba(11,28,58,.08)}
+.pick{display:flex;gap:8px}
+.pick button{flex:1;min-height:52px;padding:0 8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.pick button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel>p{margin:20px 0 16px;font-size:18px;font-weight:700}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.path li{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:3px solid var(--mist)}
+.sem{font-size:14px;color:var(--muted)}
+.crs{display:flex;align-items:center;min-height:52px;padding:8px 10px;border-radius:10px;background:var(--ground);font-size:15px;font-weight:600;line-height:1.35;word-break:break-word}
+.crs.core{background:var(--blue);color:#fff}
+.fine{margin:12px 0 0;padding:10px 16px;border-radius:12px;background:#fff;font-size:14px;color:var(--muted)}
 
 /* WebGL을 못 쓰는 기기: 색면과 글만으로도 읽히게 */
 .nogl #gl{display:none}
@@ -106,57 +126,119 @@ footer b{color:var(--sky);font-weight:700}
   .copy h1,.copy h2{font-size:clamp(29px,8.4vw,44px)}
   .join{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
-  .brand span{display:none}
+  .path{grid-auto-flow:row;gap:16px}
+  .path li{flex-direction:row;flex-wrap:wrap;padding:0 0 0 14px;border-top:0;border-left:3px solid var(--mist)}
+  .sem{width:100%}.crs{min-height:44px}
+  .trunk{flex-direction:column;align-items:flex-start}
+  .trunk span+span::before{content:"↓";left:0;position:static;margin-right:8px}
+  .brand span+span{display:none}
   .bar .go{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spinner{animation:none}}
 </style>
 </head>
 <body>
+<script>
+// 들어올 때는 항상 맨 위에서 시작한다 (예전 스크롤 위치나 #apply 주소를 따라가지 않음)
+{
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash && location.hash !== "#status") history.replaceState(null, "", location.pathname + location.search);
+  let moved = false;
+  for (const t of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(t, () => { moved = true; }, { capture: true, passive: true, once: true });
+  const top = () => { if (!moved && location.hash !== "#status") window.scrollTo({ top: 0, behavior: "instant" }); };
+  top();
+  addEventListener("load", top);
+}
+</script>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="bar">
-  <a class="brand" href="#top" aria-label="AI로봇학과 학생회 COMMIT, 맨 위로"><svg class="logo" viewBox="76 200 891 220" aria-hidden="true" fill="none" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2760e4" d="M196 299a60 60 0 1 0 0 85"/><circle cx="325" cy="341.5" r="60" stroke="#0b1c3a"/><path stroke="#b3c3dc" d="M385 341.5a60 60 0 0 1-60 60M500 361l63-79M889 300v101.5"/><path stroke="#2760e4" d="M436.5 401.5v-119.5l63.5 79M677.5 361l63.5-79v119.5"/><path stroke="#0b1c3a" d="M563 282v119.5M614.5 401.5v-119.5l63 79M792.5 282v119.5M829 282h120M889 282v65.5"/><circle cx="792.5" cy="225" r="25" fill="#1cb8e8"/></svg><span>AI로봇학과 학생회</span></a>
+  <a class="brand" href="#top" aria-label="AI로봇학과 학생회 :ive, 맨 위로"><span class="wm" translate="no"><i>:</i>ive</span><span>AI로봇학과 학생회</span></a>
   <a class="go" href="#apply">단톡방 인증</a>
 </header>
 
 <main id="top">
   <section class="scene s0"><div class="pin"><div class="copy dim">
-    <span class="m">git commit -m "welcome"</span>
+    <span class="m">27학번 신입생 환영</span>
     <h1>세종대학교 <b>AI로봇학과</b>에 오신 것을 환영합니다</h1>
     <p>27학번 신입생 여러분, 합격을 축하해요.</p>
     <a class="go" href="#apply">단톡방 인증하기</a>
-    <span class="hint">아래로 내리면 블록이 움직여요</span>
+    <span class="hint">아래로 스크롤해주세요</span>
   </div></div></section>
 
   <section class="scene s1 right"><div class="pin"><div class="copy light">
-    <span class="m">commit 01 -m</span>
-    <h2>시작은 코드 한 줄</h2>
-    <p>1학년은 C프로그래밍과 선형대수로 첫 블록을 쌓아요. 앞으로 만들 모든 것이 여기서 나와요.</p>
+    <span class="m">1학년</span>
+    <h2>시작은 C언어부터</h2>
+    <p>C프로그래밍및실습과 고급C프로그래밍및실습으로 기초를 다지고, 2학년 자료구조및실습으로 이어 가요.</p>
   </div></div></section>
 
   <section class="scene s2"><div class="pin"><div class="copy light">
-    <span class="m" style="color:#fff">commit 02 -m</span>
-    <h2>화면 너머의 세계로</h2>
-    <p>2학년에 컴퓨터그래픽스를 배우고, 가상현실과 증강현실로 넓혀 가요.</p>
+    <span class="m" style="color:#fff">3학년</span>
+    <h2>스스로 배우는 AI를 만들어요</h2>
+    <p>우리 학과의 중심인 기계학습과 인공지능을 배워요. 1학년 때 배운 선형대수와 확률및통계가 여기서 쓰여요.</p>
   </div></div></section>
 
   <section class="scene s3 right"><div class="pin"><div class="copy dim">
-    <span class="m">commit 03 -m</span>
-    <h2>하던 게임에서 만드는 게임으로</h2>
-    <p>4학년에는 생성형 AI와 게임 인공지능을 다루고, 캡스톤 디자인으로 직접 만든 결과물을 남겨요.</p>
+    <span class="m">3~4학년</span>
+    <h2>로봇을 직접 움직여요</h2>
+    <p>로보틱스를 시작으로 로봇 제어, 자율이동, 시뮬레이션까지 원하는 방향으로 깊게 들어가요.</p>
   </div></div></section>
 
   <section class="scene s4"><div class="pin"><div class="copy light">
-    <span class="m">commit 04 -m</span>
-    <h2>이제 단톡방에서 만나요</h2>
-    <p>합격증을 올리면 자동으로 확인하고, 인증이 끝나면 입장 링크를 보여 드려요.</p>
+    <span class="m">4학년</span>
+    <h2>마무리는 캡스톤디자인</h2>
+    <p>어떤 길을 골라도 마지막은 함께해요. 그동안 배운 것을 모아 나만의 결과물을 완성해요.</p>
   </div></div></section>
+
+  <section class="letter" id="letter" aria-labelledby="tree-title">
+    <div class="wrap tree">
+      <div class="intro"><h2 id="tree-title">내 테크트리를 골라 보세요</h2>
+      <p class="sub">AI로봇학과는 가고 싶은 방향을 정하고, 그 길에 맞는 과목을 이어서 들을 수 있어요. 궁금한 길을 눌러 보세요.</p></div>
+      <div class="trunk"><b>모두 함께 시작</b><span>C프로그래밍및실습</span><span>고급C프로그래밍및실습</span><span>자료구조및실습</span></div>
+      <div class="board">
+        <div class="pick" role="tablist" aria-label="테크트리 선택"><button type="button" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">인공지능</button><button type="button" role="tab" id="t-robot" aria-controls="p-robot" aria-selected="true">로봇시스템</button><button type="button" role="tab" id="t-elec" aria-controls="p-elec" aria-selected="false" tabindex="-1">로봇전자</button></div>
+        <div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
+          <p>데이터로 배우고 판단하는 AI를 만들고 싶다면</p>
+          <ol class="path">
+            <li><b class="sem">2학년 1학기</b><span class="crs">창의SW기초설계</span></li>
+            <li><b class="sem">2학년 2학기</b><span class="crs">알고리즘및실습</span></li>
+            <li><b class="sem">3학년 1학기</b><span class="crs core">기계학습</span></li>
+            <li><b class="sem">3학년 2학기</b><span class="crs core">인공지능</span></li>
+            <li><b class="sem">4학년 1학기</b><span class="crs">딥러닝시스템</span></li>
+            <li><b class="sem">4학년 2학기</b><span class="crs">강화학습</span></li>
+          </ol>
+        </div>
+        <div class="panel" role="tabpanel" id="p-robot" aria-labelledby="t-robot">
+          <p>로봇의 움직임을 설계하고 제어하고 싶다면</p>
+          <ol class="path">
+            <li><b class="sem">2학년 1학기</b><span class="crs">동역학</span></li>
+            <li><b class="sem">2학년 2학기</b><span class="crs">동적시스템모델링</span><span class="crs">메커니즘설계</span></li>
+            <li><b class="sem">3학년 1학기</b><span class="crs">자동제어</span><span class="crs">구동시스템</span></li>
+            <li><b class="sem">3학년 2학기</b><span class="crs core">로보틱스</span><span class="crs">센서및계측시스템</span><span class="crs">자율이동체개론</span></li>
+            <li><b class="sem">4학년 1학기</b><span class="crs">AI로봇시스템제어</span><span class="crs">AI로봇자율이동</span><span class="crs">AI로봇시뮬레이션</span><span class="crs">AI모빌리티실습</span></li>
+            <li><b class="sem">4학년 2학기</b><span class="crs">AI로봇학습</span><span class="crs">협동로봇실습</span><span class="crs">이동로봇실습</span><span class="crs">웨어러블로봇실습</span></li>
+          </ol>
+        </div>
+        <div class="panel" role="tabpanel" id="p-elec" aria-labelledby="t-elec" hidden>
+          <p>로봇의 눈과 두뇌가 되는 회로와 시스템이 궁금하다면</p>
+          <ol class="path">
+            <li><b class="sem">2학년 1학기</b><span class="crs">메카트로닉스</span></li>
+            <li><b class="sem">2학년 2학기</b><span class="crs">신호및시스템</span><span class="crs">디지털시스템</span><span class="crs">메카트로닉스실험</span></li>
+            <li><b class="sem">3학년 1학기</b><span class="crs">영상처리</span><span class="crs">컴퓨터구조및운영체제</span><span class="crs">통신시스템</span></li>
+            <li><b class="sem">3학년 2학기</b><span class="crs">AI로봇비전시스템</span><span class="crs">임베디드시스템</span><span class="crs">사물인터넷</span><span class="crs">디지털통신</span></li>
+            <li><b class="sem">4학년 1학기</b><span class="crs">AI사물인터넷실습</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="trunk end"><b>모두 함께 마무리</b><span>4학년 1학기 캡스톤디자인</span><span>4학년 2학기 캡스톤디자인</span></div>
+      <p class="fine">파란색은 그 길의 중심 과목이에요. 학과 교육과정표에서 주요 과목만 골랐고, 개설 과목은 해마다 달라질 수 있어요.</p>
+    </div>
+  </section>
 
   <section id="apply">
     <div class="join">
       <div class="side">
-        <svg class="logo" viewBox="76 200 891 220" role="img" aria-label="COMMIT" fill="none" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2760e4" d="M196 299a60 60 0 1 0 0 85"/><circle cx="325" cy="341.5" r="60" stroke="#0b1c3a"/><path stroke="#b3c3dc" d="M385 341.5a60 60 0 0 1-60 60M500 361l63-79M889 300v101.5"/><path stroke="#2760e4" d="M436.5 401.5v-119.5l63.5 79M677.5 361l63.5-79v119.5"/><path stroke="#0b1c3a" d="M563 282v119.5M614.5 401.5v-119.5l63 79M792.5 282v119.5M829 282h120M889 282v65.5"/><circle cx="792.5" cy="225" r="25" fill="#1cb8e8"/></svg>
+        <span class="wm" translate="no"><i>:</i>ive</span>
         <h2 id="title">신입생 단톡방 인증</h2>
         <p id="apply-lead"><span data-dept>학과</span> 합격을 축하해요! 합격증을 올리면 자동으로 확인해요. 학과가 명시되지 않았거나 글자가 흐리면 학생회가 직접 검토해요.</p>
         <p id="status-lead" hidden>신청할 때 입력한 휴대폰 번호와 조회 코드 6자리를 넣어 주세요.</p>
@@ -197,7 +279,7 @@ footer b{color:var(--sky);font-weight:700}
           </form>
 
           <section id="checking" class="card notice hidden" aria-live="polite">
-            <span class="m">git status</span>
+            <span class="m">자동 판독 중</span>
             <h2>합격증을 확인하고 있어요</h2>
             <p>결과가 나오면 여기에 표시돼요. 아래 조회 코드로 나중에 다시 확인할 수도 있어요.</p>
             <div class="spinner" aria-hidden="true"></div>
@@ -226,7 +308,8 @@ footer b{color:var(--sky);font-weight:700}
         </div>
       </div>
     </div>
-    <footer><span>세종대학교 AI로봇학과 학생회 <b>COMMIT</b></span><span>문의: <span data-contact>학생회</span></span></footer>
+
+    <footer><span>세종대학교 AI로봇학과 학생회 <b>:ive</b></span><span>문의: <span data-contact>학생회</span></span></footer>
   </section>
 </main>
 
@@ -234,8 +317,8 @@ footer b{color:var(--sky);font-weight:700}
 "use strict";
 
 const CONFIG = {
-  SUPABASE_URL: "https://mubyqqowavwgqbslijps.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_btsdu4x-8xvZCrIdUocIHg_jxh97reb",
+  SUPABASE_URL: "https://YOUR-PROJECT-ID.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_YOUR-KEY",
 
   // 화면에 표시될 이름
   DEPT_NAME: "AI로봇학과",
@@ -246,7 +329,7 @@ const CONFIG = {
   RETENTION_UNTIL: "2027년 3월 31일",
 
   // 문의처 (동의 문구와 안내에 표시됨)
-  CONTACT: "AI로봇학과 인스타그램 @sejong_csw",
+  CONTACT: "AI로봇학과 인스타그램 @airsejong",
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -594,6 +677,26 @@ void loadAvailability();
 
 </script>
 
+<script>
+{ // ---------- 테크트리 탭 ----------
+  const tabs = [...document.querySelectorAll('.pick [role=tab]')];
+  const choose = tab => tabs.forEach(b => {
+    const on = b === tab;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => choose(b));
+    b.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      choose(next); next.focus();
+    });
+  });
+}
+</script>
 <script src="js/three.min.js"></script>
 <script>
 { // ---------- 3D 블록 ----------
@@ -613,29 +716,27 @@ void loadAvailability();
       line(c, [[14, 6], [4, 17], [14, 28]], 5, BLUE);
       line(c, [[34, 6], [44, 17], [34, 28]], 5, BLUE);
       line(c, [[28, 3], [20, 31]], 5, SKY); } },
-    { bg: BLUE, fg: '#fff', depth: 5, dust: [WHITE, SKY, NAVY], draw(c) { // VR 헤드셋
-      rr(c, 0, 13, 48, 7, 1, MIST);
-      rr(c, 5, 6, 38, 22, 6, WHITE);
-      rr(c, 8, 9, 32, 14, 4, NAVY);
-      c.fillStyle = SKY; c.fillRect(12, 12, 7, 2); c.fillRect(12, 14, 2, 3);
-      c.clearRect(21, 25, 6, 4); } },
-    { bg: GROUND, fg: NAVY, depth: 4, dust: [BLUE, SKY, MIST], draw(c) { // 게임패드
-      rr(c, 3, 6, 42, 17, 7, NAVY); rr(c, 2, 12, 13, 19, 6, NAVY); rr(c, 33, 12, 13, 19, 6, NAVY);
-      c.fillStyle = WHITE; c.fillRect(11, 10, 3, 9); c.fillRect(8, 13, 9, 3);
-      c.fillStyle = SKY; c.fillRect(35, 9, 3, 3); c.fillRect(35, 16, 3, 3);
-      c.fillStyle = BLUE; c.fillRect(31, 12, 3, 3); c.fillRect(39, 12, 3, 3);
-      c.fillStyle = MIST; c.fillRect(21, 12, 2, 2); c.fillRect(25, 12, 2, 2); } },
-    { bg: NAVY, fg: '#fff', depth: 4, dust: [BLUE, SKY, MIST], draw(c) { // 말풍선
-      rr(c, 3, 3, 42, 22, 7, BLUE);
-      c.fillStyle = BLUE; c.beginPath(); c.moveTo(11, 23); c.lineTo(11, 33); c.lineTo(23, 23); c.fill();
-      c.fillStyle = WHITE; for (const x of [12, 22]) c.fillRect(x, 12, 4, 4); c.fillStyle = SKY; c.fillRect(32, 12, 4, 4); } },
+    { bg: BLUE, fg: '#fff', depth: 4, dust: [WHITE, SKY, NAVY], draw(c) { // 신경망
+      const L = [[5, [7, 17, 27]], [24, [4, 13, 21, 30]], [43, [11, 23]]];
+      for (let k = 0; k < 2; k++) for (const a of L[k][1]) for (const b of L[k + 1][1]) line(c, [[L[k][0], a], [L[k + 1][0], b]], 1.3, MIST);
+      L.forEach(([x, ys], k) => ys.forEach(y => rr(c, x - 4, y - 3.5, 8, 7, 3, [WHITE, NAVY, SKY][k]))); } },
+    { bg: GROUND, fg: NAVY, depth: 5, dust: [BLUE, SKY, MIST], draw(c) { // 로봇 얼굴
+      c.fillStyle = MIST; c.fillRect(23, 3, 2, 6); c.fillStyle = SKY; c.fillRect(21, 0, 6, 4);
+      rr(c, 3, 15, 5, 10, 1, BLUE); rr(c, 40, 15, 5, 10, 1, BLUE);
+      rr(c, 8, 8, 32, 25, 5, NAVY);
+      rr(c, 14, 14, 7, 7, 2, SKY); rr(c, 27, 14, 7, 7, 2, SKY);
+      c.fillStyle = WHITE; c.fillRect(17, 26, 14, 2); } },
+    { bg: NAVY, fg: '#fff', depth: 4, dust: [BLUE, SKY, MIST], draw(c) { // 학사모
+      rr(c, 12, 16, 24, 14, 3, MIST);
+      c.fillStyle = BLUE; c.beginPath(); c.moveTo(24, 2); c.lineTo(47, 12); c.lineTo(24, 22); c.lineTo(1, 12); c.fill();
+      line(c, [[24, 12], [42, 15], [42, 26]], 2, SKY); rr(c, 40, 25, 5, 8, 1, SKY); } },
     { bg: GROUND, fg: NAVY, scatter: true, dust: ['#d3ddec', '#dde5f1', '#c5d2e6'] }, // 신청 폼 뒤로 흩어짐
   ];
 
   const start = () => {
     const small = Math.min(innerWidth, innerHeight) < 600;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(38, 1, 1, 400);
     cam.position.z = 90;
@@ -653,7 +754,7 @@ void loadAvailability();
       q.addScaledVector(v, .1); P.setXYZ(i, q.x, q.y, q.z);
     }
 
-    const N = small ? 2000 : 3000;
+    const N = small ? 1500 : 3000;
     const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: .55 }), N);
     mesh.frustumCulled = false;
     const group = new THREE.Group(); group.add(mesh); scene.add(group);
@@ -698,12 +799,14 @@ void loadAvailability();
     mesh.instanceColor = new THREE.InstancedBufferAttribute(colors, 3);
     const M = mesh.instanceMatrix.array;
 
-    const secs = [...document.querySelectorAll('.scene'), document.getElementById('apply')];
+    const secs = [...document.querySelectorAll('.scene'), document.getElementById('letter')];
     const copies = secs.slice(0, 5).map(s => s.querySelector('.copy'));
-    let tops = [], vh = 1, wide = true, fit = 1;
+    let tops = [], vh = 1, wide = true, fit = 1, lastW = 0, lastH = 0;
     const resize = () => {
       vh = innerHeight;
       const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w === lastW && h === lastH && tops.length) { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); return; }
+      lastW = w; lastH = h;
       renderer.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       wide = w > 760;
@@ -716,6 +819,8 @@ void loadAvailability();
     const ease = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
     const mix = (a, b, t) => a + (b - a) * t;
     let cur = -1, mx = 0, my = 0, tx = 0, ty = 0, last = 0;
+    let lastFg = '', settled = false, frozen = 0;
+    const shown = [];
     const bg = new THREE.Color(), qt = new THREE.Quaternion(), eu = new THREE.Euler();
 
     // 스크롤 위치 → 장면 번호 + 진행도 (예: 1.4)
@@ -733,7 +838,7 @@ void loadAvailability();
       bg.lerpColors(A.bg, B.bg, ease(clamp((t - .3) / .4)));
       scene.background = bg;
       const fg = t < .5 ? A.fg : B.fg;
-      root.style.setProperty('--fg', fg); root.style.setProperty('--gc', fg === INK ? '#fff' : INK);
+      if (fg !== lastFg) { lastFg = fg; root.style.setProperty('--fg', fg); root.style.setProperty('--gc', fg === INK ? '#fff' : INK); }
 
       const clock = calm ? 0 : time / 1000;
       const side = k => k === 5 ? 0 : wide ? (k % 2 ? -1 : 1) : 0;
@@ -772,9 +877,13 @@ void loadAvailability();
         const inn = k === 0 ? 1 : k === i ? 1 : k === i + 1 ? clamp((t - .72) / .28) : 0;
         const out = k < i ? 1 : k === i ? clamp(t / .28) : 0;
         const op = inn * (1 - out);
+        const tf = calm || !op ? 'none' : `translate3d(0,${((1 - inn) * 60 - out * 60).toFixed(1)}px,${(out * 160 - (1 - inn) * 200).toFixed(1)}px) rotateX(${(out * 24 - (1 - inn) * 24).toFixed(2)}deg)`;
+        const key = op.toFixed(3) + tf;
+        if (shown[k] === key) return;
+        shown[k] = key;
         el.style.opacity = op;
         el.style.visibility = op ? 'visible' : 'hidden';
-        el.style.transform = calm ? 'none' : `translate3d(0,${(1 - inn) * 60 - out * 60}px,${out * 160 - (1 - inn) * 200}px) rotateX(${out * 24 - (1 - inn) * 24}deg)`;
+        el.style.transform = tf;
       });
       renderer.render(scene, cam);
     };
@@ -787,8 +896,11 @@ void loadAvailability();
       cur = cur < 0 || still.matches ? goal : mix(cur, goal, 1 - Math.exp(-dt * 9));
       if (Math.abs(goal - cur) < .0004) cur = goal;
       mx += (tx - mx) * .06; my += (ty - my) * .06;
-      if (still.matches && before === cur && !dirty) return;
-      dirty = false; draw(time);
+      const rest = cur === goal && goal >= 5;  // 편지·신청 영역: 다 흩어진 뒤에는 멈춰 있는 그림
+      if ((still.matches || rest) && before === cur && !dirty && settled) return;
+      settled = rest || still.matches;
+      if (!rest) frozen = time;
+      dirty = false; draw(frozen);
     };
     let dirty = true;
     const bar = document.querySelector('.bar');

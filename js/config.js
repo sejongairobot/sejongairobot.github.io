@@ -5,17 +5,17 @@
 // =====================================================================
 
 export const CONFIG = {
-  SUPABASE_URL: "https://mubyqqowavwgqbslijps.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_btsdu4x-8xvZCrIdUocIHg_jxh97reb",
+  SUPABASE_URL: "https://YOUR-PROJECT-ID.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_YOUR-KEY",
 
   // 화면에 표시될 이름
-  DEPT_NAME: "콘텐츠소프트웨어학과",
-  COUNCIL_NAME: "콘텐츠소프트웨어학과 학생회",
+  DEPT_NAME: "AI로봇학과",
+  COUNCIL_NAME: "AI로봇학과 학생회",
   // ※ 자동 판독에서 확인할 학과명은 여기가 아니라 서버 함수 Secrets 의 TARGET_DEPARTMENTS 에서 정합니다.
 
   // 개인정보 보관 기한 (동의 문구에 표시됨)
   RETENTION_UNTIL: "2027년 3월 31일",
 
   // 문의처 (동의 문구와 안내에 표시됨)
-  CONTACT: "콘텐츠소프트웨어학과 인스타그램 @sejong_csw",
+  CONTACT: "AI로봇학과 인스타그램 @airsejong",
 };

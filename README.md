@@ -1,5 +1,7 @@
 # 2027학년도 신입생 단톡방 인증
 
+사이트: https://내아이디.github.io/airobot-chat-verification/ (관리자 화면은 `admin.html`)
+
 신입생은 `index.html`에서 합격증을 제출하고 조회 코드로 결과를 확인합니다. 학생회는 `admin.html`에서 검토 대기 사유와 원본을 열어 승인·반려할 수 있습니다.
 
 ## 판독 기준
@@ -13,7 +15,8 @@ Gemini 무료 등급은 보낸 데이터를 Google이 서비스 개선에 사용
 ## 배포
 
 1. 새 DB는 Supabase SQL Editor에서 `supabase/schema.sql`을 실행해 초기화합니다.
-2. Edge Function Secrets에 `GEMINI_API_KEY`를 등록합니다. 선택 값: `GEMINI_MODEL`(기본 `gemini-3.8-flash`), `TARGET_YEAR`(기본 `2027`), `TARGET_UNIVERSITY`(기본 `세종대학교`), `TARGET_DEPARTMENTS`(기본 `콘텐츠소프트웨어학과`, 쉼표로 별칭 구분). IT계열은 항상 검토합니다.
+2. Edge Function Secrets에 `GEMINI_API_KEY`를 등록합니다. 선택 값: `GEMINI_MODEL`(기본 `gemini-3.8-flash`), `TARGET_YEAR`(기본 `2027`), `TARGET_UNIVERSITY`(기본 `세종대학교`), `TARGET_DEPARTMENTS`(기본 `AI로봇학과`, 쉼표로 별칭 구분). IT계열은 항상 검토합니다.
 3. `supabase functions deploy verify-certificate --no-verify-jwt`로 함수를 배포합니다.
 4. 정적 파일(`index.html`, `admin.html`, `css/`, `js/`)을 배포합니다. 신청 화면의 공개 Supabase 설정은 `index.html`, 관리자 화면은 `js/config.js`에 있습니다. 여기에는 공개(publishable) 키만 넣고, secret/service_role 키는 절대 넣지 않습니다.
-5. Supabase Auth에서 임원 계정을 만든 뒤 `insert into public.admins (user_id) values ('<계정 id>');`로 등록합니다.
+5. Supabase Authentication › URL Configuration의 Site URL과 Redirect URLs에 관리자 화면 주소(`https://내아이디.github.io/airobot-chat-verification/admin.html`)를 넣습니다. 초대·비밀번호 재설정 메일 링크가 이 주소로 돌아옵니다.
+6. Supabase Auth에서 임원 계정을 만든 뒤 `insert into public.admins (user_id) values ('<계정 id>');`로 등록합니다.
