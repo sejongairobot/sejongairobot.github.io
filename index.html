@@ -566,7 +566,7 @@ async function loadAvailability() {
 }
 async function loadReceiptResult(phone, code, version) {
   try {
-    await request("/functions/v1/verify-certificate", { ocr_application: { phone, code } }, "application/json", 60000);
+    await request("/functions/v1/quick-worker", { ocr_application: { phone, code } }, "application/json", 60000);
   } catch {
     // The application already exists. Its current status can still be retrieved.
   }
